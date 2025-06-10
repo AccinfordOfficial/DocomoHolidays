@@ -5,6 +5,15 @@ import { Plane, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Youtube } fro
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const supportLinks = [
+    { name: 'Help Center', path: '/help' },
+    { name: 'Customer Support', path: '/support' },
+    { name: 'Travel Insurance', path: '/insurance' },
+    { name: 'Cancellation Policy', path: '/cancellation' },
+    { name: 'Terms & Conditions', path: '/terms' },
+    { name: 'Privacy Policy', path: '/privacy' }
+  ];
+
   return (
     <footer className="bg-slate-900 text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -62,18 +71,11 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Support</h3>
             <ul className="space-y-2">
-              {[
-                'Help Center',
-                'Customer Support',
-                'Travel Insurance',
-                'Cancellation Policy',
-                'Terms & Conditions',
-                'Privacy Policy'
-              ].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-gray-300 hover:text-white transition-colors text-sm">
-                    {item}
-                  </a>
+              {supportLinks.map((item) => (
+                <li key={item.name}>
+                  <Link to={item.path} className="text-gray-300 hover:text-white transition-colors text-sm">
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -114,15 +116,11 @@ const Footer = () => {
               © {currentYear} Docomo Holidays. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">
-                Privacy Policy
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">
-                Terms of Service
-              </a>
-              <a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">
-                Cookie Policy
-              </a>
+              {supportLinks.slice(3).map((item) => (
+                <Link key={item.name} to={item.path} className="text-gray-400 hover:text-white text-sm transition-colors">
+                  {item.name}
+                </Link>
+              ))}
             </div>
           </div>
         </div>
