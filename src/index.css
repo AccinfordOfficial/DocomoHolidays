@@ -3,7 +3,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Docomo Holidays Design System */
+/* Docomo Holidays Design System - Updated Branding */
 
 @layer base {
   :root {
@@ -16,10 +16,12 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 207 100% 32%;
+    /* Updated primary colors for Docomo branding */
+    --primary: 210 100% 45%;
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 14 100% 57%;
+    /* Updated secondary colors */
+    --secondary: 25 100% 55%;
     --secondary-foreground: 0 0% 100%;
 
     --accent: 270 50% 40%;
@@ -33,14 +35,15 @@
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 207 100% 32%;
+    --ring: 210 100% 45%;
 
     --radius: 0.75rem;
 
-    --travel-blue: 207 100% 32%;
-    --travel-orange: 14 100% 57%;
-    --travel-purple: 270 50% 40%;
-    --travel-light-blue: 199 95% 74%;
+    /* Updated brand colors */
+    --docomo-blue: 210 100% 45%;
+    --docomo-orange: 25 100% 55%;
+    --docomo-light-blue: 210 100% 85%;
+    --docomo-dark-blue: 210 100% 35%;
   }
 
   .dark {
@@ -50,9 +53,9 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 207 100% 50%;
+    --primary: 210 100% 55%;
     --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 14 100% 57%;
+    --secondary: 25 100% 55%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
@@ -62,7 +65,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 207 100% 50%;
+    --ring: 210 100% 55%;
   }
 }
 
@@ -77,23 +80,63 @@
 }
 
 @layer components {
-  .travel-gradient {
-    background: linear-gradient(135deg, hsl(var(--travel-blue)), hsl(var(--travel-light-blue)));
+  .docomo-gradient {
+    background: linear-gradient(135deg, hsl(var(--docomo-blue)), hsl(var(--docomo-light-blue)));
   }
   
   .orange-gradient {
-    background: linear-gradient(135deg, hsl(var(--travel-orange)), #ff8a3d);
+    background: linear-gradient(135deg, hsl(var(--docomo-orange)), #ff8a3d);
   }
   
-  .purple-gradient {
-    background: linear-gradient(135deg, hsl(var(--travel-purple)), #9d4edd);
+  .hero-bg {
+    background: linear-gradient(135deg, hsl(var(--docomo-blue)), hsl(var(--docomo-light-blue)), hsl(var(--docomo-orange)));
   }
 
-  .hero-bg {
-    background: linear-gradient(135deg, hsl(var(--travel-blue)), hsl(var(--travel-light-blue)), hsl(var(--travel-orange)));
+  /* Navigation hover effects */
+  .nav-link {
+    @apply relative transition-all duration-300 ease-in-out;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300 ease-in-out;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .nav-link:hover {
+    @apply text-primary transform scale-105;
+  }
+
+  /* TopBar styles */
+  .topbar-gradient {
+    background: linear-gradient(90deg, hsl(var(--docomo-blue)), hsl(var(--docomo-dark-blue)));
+  }
+
+  /* WhatsApp button styles */
+  .whatsapp-float {
+    @apply fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg transition-all duration-300 hover:scale-110;
+  }
+
+  /* Contact form styles */
+  .contact-form-float {
+    @apply fixed top-1/2 right-6 z-40 bg-white rounded-lg shadow-xl p-1 transition-all duration-500 ease-in-out;
+    transform: translateY(-50%);
+  }
+
+  /* Scroll to top button */
+  .scroll-to-top {
+    @apply fixed bottom-6 left-6 z-50 bg-primary hover:bg-primary/90 text-white rounded-full p-3 shadow-lg transition-all duration-300 hover:scale-110 opacity-0 pointer-events-none;
+  }
+
+  .scroll-to-top.visible {
+    @apply opacity-100 pointer-events-auto;
   }
 }
 
+/* Enhanced animations */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
@@ -114,6 +157,11 @@
   100% { transform: translateY(0); opacity: 1; }
 }
 
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
@@ -128,4 +176,8 @@
 
 .animate-fade-up {
   animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s ease-in-out infinite;
 }

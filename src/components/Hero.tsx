@@ -29,6 +29,16 @@ const Hero = () => {
           <p className="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
             Discover amazing destinations, exclusive deals, and lifetime membership benefits with Docomo Holidays
           </p>
+          
+          {/* Strong CTA */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+            <Button className="docomo-gradient text-white text-lg px-8 py-4 hover:opacity-90 hover:scale-105 transition-all duration-300">
+              Explore Packages
+            </Button>
+            <Button variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-primary text-lg px-8 py-4 transition-all duration-300">
+              Plan My Trip
+            </Button>
+          </div>
         </div>
 
         {/* Search Card */}
@@ -65,11 +75,11 @@ const Hero = () => {
           </div>
           
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button className="flex-1 travel-gradient text-white text-lg py-6 hover:opacity-90">
+            <Button className="flex-1 docomo-gradient text-white text-lg py-6 hover:opacity-90 transition-all duration-300 hover:scale-105">
               <Search className="w-5 h-5 mr-2" />
               Search Flights
             </Button>
-            <Button variant="outline" className="flex-1 border-2 border-primary text-primary hover:bg-primary hover:text-white text-lg py-6">
+            <Button variant="outline" className="flex-1 border-2 border-primary text-primary hover:bg-primary hover:text-white text-lg py-6 transition-all duration-300">
               <Building className="w-5 h-5 mr-2" />
               Find Hotels
             </Button>

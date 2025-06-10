@@ -2,30 +2,30 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Plane, User, MapPin } from 'lucide-react';
+import { Menu, X, Plane, User, MapPin, Hotel, Package, Home } from 'lucide-react';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
   const navItems = [
-    { name: 'Home', path: '/', icon: MapPin },
+    { name: 'Home', path: '/', icon: Home },
     { name: 'Flights', path: '/flights', icon: Plane },
-    { name: 'Hotels', path: '/hotels', icon: MapPin },
-    { name: 'Packages', path: '/packages', icon: MapPin },
+    { name: 'Hotels', path: '/hotels', icon: Hotel },
+    { name: 'Packages', path: '/packages', icon: Package },
     { name: 'Membership', path: '/membership', icon: User },
   ];
 
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <header className="bg-white/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
+    <header className="bg-white/95 backdrop-blur-sm border-b border-border sticky top-0 z-40">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <div className="flex items-center space-x-1">
-              <div className="w-8 h-8 travel-gradient rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 docomo-gradient rounded-lg flex items-center justify-center">
                 <Plane className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-bold text-primary">Docomo</span>
@@ -39,10 +39,10 @@ const Header = () => {
               <Link
                 key={item.name}
                 to={item.path}
-                className={`flex items-center space-x-1 px-3 py-2 rounded-lg transition-colors duration-200 ${
+                className={`nav-link flex items-center space-x-2 px-3 py-2 rounded-lg transition-all duration-300 ${
                   isActive(item.path)
-                    ? 'text-primary bg-primary/10'
-                    : 'text-muted-foreground hover:text-primary hover:bg-primary/5'
+                    ? 'text-primary bg-primary/10 font-medium'
+                    : 'text-muted-foreground hover:text-primary'
                 }`}
               >
                 <item.icon className="w-4 h-4" />
@@ -53,10 +53,10 @@ const Header = () => {
 
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center space-x-4">
-            <Button variant="ghost" className="text-muted-foreground hover:text-primary">
+            <Button variant="ghost" className="text-muted-foreground hover:text-primary transition-all duration-300">
               Sign In
             </Button>
-            <Button className="travel-gradient text-white hover:opacity-90">
+            <Button className="docomo-gradient text-white hover:opacity-90 transition-all duration-300 hover:scale-105">
               Sign Up
             </Button>
           </div>
@@ -64,7 +64,7 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-muted-foreground hover:text-primary"
+            className="md:hidden p-2 text-muted-foreground hover:text-primary transition-colors duration-200"
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -79,10 +79,10 @@ const Header = () => {
                   key={item.name}
                   to={item.path}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`flex items-center space-x-2 px-4 py-3 rounded-lg transition-colors duration-200 ${
+                  className={`flex items-center space-x-2 px-4 py-3 rounded-lg transition-all duration-300 ${
                     isActive(item.path)
-                      ? 'text-primary bg-primary/10'
-                      : 'text-muted-foreground hover:text-primary hover:bg-primary/5'
+                      ? 'text-primary bg-primary/10 font-medium'
+                      : 'text-muted-foreground hover:text-primary'
                   }`}
                 >
                   <item.icon className="w-4 h-4" />
@@ -93,7 +93,7 @@ const Header = () => {
                 <Button variant="ghost" className="justify-start">
                   Sign In
                 </Button>
-                <Button className="travel-gradient text-white justify-start">
+                <Button className="docomo-gradient text-white justify-start">
                   Sign Up
                 </Button>
               </div>
