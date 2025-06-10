@@ -1,4 +1,4 @@
-
+t 
 -- Create profiles table for user information
 CREATE TABLE public.profiles (
   id uuid NOT NULL REFERENCES auth.users ON DELETE CASCADE,
