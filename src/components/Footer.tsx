@@ -12,13 +12,11 @@ const Footer = () => {
           {/* Brand Section */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 travel-gradient rounded-lg flex items-center justify-center">
-                <Plane className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <span className="text-xl font-bold">Docomo</span>
-                <span className="text-xl font-bold text-orange-400 ml-1">Holidays</span>
-              </div>
+              <img 
+                src="/lovable-uploads/a708d515-b85c-408e-8d5d-bb75bd017cef.png" 
+                alt="Docomo Holidays" 
+                className="h-8 w-auto brightness-200"
+              />
             </Link>
             <p className="text-gray-300 text-sm">
               Your trusted travel partner for amazing destinations, exclusive deals, and lifetime membership benefits.

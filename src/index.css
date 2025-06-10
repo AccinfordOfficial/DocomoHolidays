@@ -3,7 +3,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Docomo Holidays Design System - Updated Branding */
+/* Docomo Holidays Design System - Updated with New Branding */
 
 @layer base {
   :root {
@@ -16,16 +16,17 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    /* Updated primary colors for Docomo branding */
-    --primary: 210 100% 45%;
-    --primary-foreground: 210 40% 98%;
+    /* Updated primary colors - Blue from logo */
+    --primary: 207 90% 54%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Updated secondary colors */
-    --secondary: 25 100% 55%;
+    /* Updated secondary colors - Orange from logo */
+    --secondary: 16 100% 55%;
     --secondary-foreground: 0 0% 100%;
 
-    --accent: 270 50% 40%;
-    --accent-foreground: 210 40% 98%;
+    /* Accent color - Purple from logo */
+    --accent: 280 83% 57%;
+    --accent-foreground: 0 0% 100%;
 
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
@@ -35,15 +36,16 @@
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 210 100% 45%;
+    --ring: 207 90% 54%;
 
     --radius: 0.75rem;
 
-    /* Updated brand colors */
-    --docomo-blue: 210 100% 45%;
-    --docomo-orange: 25 100% 55%;
-    --docomo-light-blue: 210 100% 85%;
-    --docomo-dark-blue: 210 100% 35%;
+    /* Updated brand colors from logo */
+    --docomo-orange: 16 100% 55%;
+    --docomo-blue: 207 90% 54%;
+    --docomo-purple: 280 83% 57%;
+    --docomo-light-blue: 207 90% 75%;
+    --docomo-dark-blue: 207 90% 35%;
   }
 
   .dark {
@@ -53,19 +55,19 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 210 100% 55%;
+    --primary: 207 90% 54%;
     --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 25 100% 55%;
+    --secondary: 16 100% 55%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 217.2 32.6% 17.5%;
     --muted-foreground: 215 20.2% 65.1%;
-    --accent: 270 50% 50%;
+    --accent: 280 83% 57%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 210 100% 55%;
+    --ring: 207 90% 54%;
   }
 }
 
@@ -86,6 +88,10 @@
   
   .orange-gradient {
     background: linear-gradient(135deg, hsl(var(--docomo-orange)), #ff8a3d);
+  }
+
+  .purple-gradient {
+    background: linear-gradient(135deg, hsl(var(--docomo-purple)), #9333ea);
   }
   
   .hero-bg {
