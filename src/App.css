@@ -40,3 +40,18 @@
 .read-the-docs {
   color: #888;
 }
+
+/* In your global CSS file */
+.glass-card {
+  background: rgba(255,255,255,0.7);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-radius: 2rem;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.tab-indicator {
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+}

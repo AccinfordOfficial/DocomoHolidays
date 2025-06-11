@@ -58,14 +58,21 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-orange-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <div className="mb-6">
-          <Link to="/" className="inline-flex items-center text-primary hover:text-primary/80 transition-colors">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Home
-          </Link>
-        </div>
+   <div
+    className="min-h-screen flex items-center justify-center p-4 relative bg-cover bg-center"
+    style={{
+      backgroundImage:
+        "url('../../lovable-uploads/bg4.png')",
+    }}
+  >
+    <div className="absolute inset-0"></div>
+    <div className="w-full max-w-md relative z-10">
+      <div className="mb-6">
+        <Link to="/" className="inline-flex items-center text-black hover:text-primary/80 transition-colors">
+          <ArrowLeft className="w-4 h-4 mr-2 text-black" />
+          Back to Home
+        </Link>
+      </div>
         
         <Card className="shadow-xl">
           <CardHeader className="space-y-1 text-center">

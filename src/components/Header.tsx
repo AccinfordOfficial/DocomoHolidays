@@ -35,7 +35,7 @@ const Header = () => {
             <img 
               src="/lovable-uploads/a708d515-b85c-408e-8d5d-bb75bd017cef.png" 
               alt="Docomo Holidays" 
-              className="h-10 w-auto"
+              className="h-12 w-auto"
             />
           </Link>
 

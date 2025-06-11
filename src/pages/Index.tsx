@@ -8,6 +8,10 @@ import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
 import ContactFormFloat from '@/components/ContactFormFloat';
 import ScrollToTop from '@/components/ScrollToTop';
+import PopularDestinations from '@/components/PopularDestinations';
+import PopularFlightBookings from '@/components/PopularFlightBookings';
+import OfferBanner from '@/components/OfferBanner';
+
 
 const Index = () => {
   return (
@@ -15,8 +19,12 @@ const Index = () => {
       <TopBar />
       <Header />
       <Hero />
+      <PopularFlightBookings/>
       <FeaturedPackages />
+      <OfferBanner/>
       <MembershipSection />
+      <PopularDestinations/>
+      
       <Footer />
       
       {/* Floating Elements */}
